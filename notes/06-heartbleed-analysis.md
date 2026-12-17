@@ -1,9 +1,6 @@
 # Heartbleed Vulnerability (CVE-2014-0160)
 
-
 ![alt text](https://i.imgur.com/TVZNbHz.png)
-
-
 
 I completed the **Heartbleed** room on TryHackMe to understand how a flaw in OpenSSL's TLS Heartbeat extension could expose sensitive server memory.
 
@@ -25,14 +22,14 @@ This is an **Out-of-Bounds Read** vulnerability. It can expose sensitive informa
 
 ## Lab Environment
 
-| Item          | Details             |
-| ------------- | ------------------- |
-| Platform      | TryHackMe           |
-| Room          | Heartbleed          |
-| Target        | `10.113.117.40`     |
-| Attacker      | TryHackMe AttackBox |
-| Vulnerability | CVE-2014-0160       |
-| Target Port   | 443/TCP             |
+| Item | Details |
+|---|---|
+| Platform | TryHackMe |
+| Room | Heartbleed |
+| Target | `10.113.117.40` |
+| Attacker | TryHackMe AttackBox |
+| Vulnerability | CVE-2014-0160 |
+| Target Port | 443/TCP |
 
 *Note: The target IP was specific to my lab session.*
 
@@ -133,19 +130,24 @@ The flag was split across two lines in the output, so I reconstructed it:
 THM{sSl-Is-BaD}
 ```
 
-### Running a Script with `./`
+### Executing the Exploit Directly
 
-A Python script can also be executed directly using `./` if it has executable permission and a valid shebang.
+Instead of specifying the Python interpreter every time, a script can be executed directly using `./`.
 
-For my copied script:
+First, I added a Python 2 shebang and gave the script executable permission:
 
 ```bash
 sed -i '1c#!/usr/bin/env python2' /tmp/hb.py
 chmod +x /tmp/hb.py
+```
+
+Now I could execute it directly:
+
+```bash
 ./hb.py 10.113.117.40
 ```
 
-This tells the system to execute the script using Python 2.
+The shebang tells Linux which interpreter to use, while `chmod +x` allows the script to be executed.
 
 ## 5. Metasploit Alternative
 
@@ -194,29 +196,12 @@ This lab helped me understand:
 - How to execute scripts using both `python2` and `./`.
 - How Metasploit can automate vulnerability testing.
 
-## Completion
-
-\<details>
-\<summary>My TryHackMe achievement\</summary>
-
-- **Room:** Heartbleed
-- **Score:** 30 points
-- **Task 1 Rank:** #1
-- **Task 2 Rank:** #1
-- **Overall Rank:** #6
-
-These rankings reflect my position at the time I completed the room.
-
-**Flag:** `THM{sSl-Is-BaD}`
-
-\</details>
-
 ## References
 
-- [TryHackMe: Heartbleed](https://tryhackme.com/)
+- [TryHackMe: Heartbleed Room](https://tryhackme.com/room/heartbleed)
 - [NVD: CVE-2014-0160](https://nvd.nist.gov/vuln/detail/CVE-2014-0160)
-- [Exploit-DB](https://www.exploit-db.com/)
-- [OpenSSL Security Advisory](https://www.openssl.org/news/secadv/20140407.txt)
+- [Exploit-DB: Heartbleed Exploit (EDB-32764)](https://www.exploit-db.com/exploits/32764)
+- [OpenSSL: Heartbleed Security Advisory](https://www.openssl.org/news/secadv/20140407.txt)
 
 ---
 
